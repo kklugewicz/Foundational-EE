@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Foundational EE: a 13-level electrical engineering study path with worked examples, diagrams and interactive labs.">
+<meta name="description" content="Foundational EE: a 14-level electrical engineering study path with worked examples, diagrams and interactive labs.">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Foundational EE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: a "circuit trace" rail on the left links 13 levels that build on each other; each level stacks Core cards (big, copper-labelled), Build cards (plain), Context (quiet list), a live lab, and a recall check. */
+/* Layout: a "circuit trace" rail on the left links 14 levels that build on each other; each level stacks Core cards (big, copper-labelled), Build cards (plain), Context (quiet list), a live lab, and a recall check. */
 :root{
   --bg:#eef2f5; --surface:#ffffff; --sunk:#e4eaef; --ink:#15202b; --muted:#56636f; --line:#cfd8e0;
   --copper:#a9501b; --copper-soft:#fbeee4; --copper-ink:#7a370f;
@@ -269,24 +269,24 @@ footer.end{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);col
 .sitetabs .tabs a{font-family:var(--f-display);font-weight:650;font-size:.92rem;text-decoration:none;color:var(--muted);padding:6px 14px;border-radius:7px;line-height:1.4}
 .sitetabs .tabs a:hover{color:var(--ink)}
 .sitetabs .tabs a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .14)}
-@media (max-width:600px){.sitetabs .in{padding:8px 16px;gap:8px}.sitetabs .brand{display:none}.sitetabs .tabs{width:100%}.sitetabs .tabs a{flex:1 1 auto;text-align:center;padding:6px 4px;font-size:.8rem;font-stretch:85%;line-height:1.25}}
+@media (max-width:600px){.sitetabs .in{padding:8px 16px;gap:8px}.sitetabs .brand{display:none}.sitetabs .tabs{width:100%}.sitetabs .tabs a{flex:1;text-align:center;padding:6px 6px}}
 </style>
 </head>
 <body>
-<nav class="sitetabs" aria-label="Study site"><div class="in"><a class="brand" href="../">Kyle's Study Site</a><div class="tabs"><a href="../">Home</a><a href="../ee/" aria-current="page">Electrical Eng.</a><a href="../neuroscience/">Neuroscience</a><a href="../controls/">Control Systems</a></div></div></nav>
+<nav class="sitetabs" aria-label="Study site"><div class="in"><a class="brand" href="../">Kyle's Study Site</a><div class="tabs"><a href="../">Home</a><a href="../ee/" aria-current="page">Electrical Eng.</a><a href="../neuroscience/">Neuroscience</a></div></div></nav>
 
 <div class="shell">
 <nav class="rail" aria-label="Levels">
   <div class="rail-title">Learning path</div>
   <ol id="rail"></ol>
-  <div class="rail-progress"><span id="progTxt">0 of 13 levels marked as known</span><div class="bar"><i id="progBar"></i></div></div>
+  <div class="rail-progress"><span id="progTxt">0 of 14 levels marked as known</span><div class="bar"><i id="progBar"></i></div></div>
 </nav>
 
 <main>
 <header class="top">
   <div class="eyebrow">Study page · built from your Foundational EE notes</div>
   <h1>Foundational EE</h1>
-  <p class="lede">Thirteen levels, ordered so each one only uses ideas from the levels before it. Start at fields and charge, end at antennas. Every level names what it builds on, so you can jump in anywhere and know what to review first.</p>
+  <p class="lede">Fourteen levels, ordered so each one only uses ideas from the levels before it. Start at fields and charge, end at antennas and control systems. Every level names what it builds on, so you can jump in anywhere and know what to review first.</p>
   <div class="howto">
     <div><b>1 · Read the Core</b>Copper-labelled cards are the ideas everything else depends on. Learn these first.</div>
     <div><b>2 · Open examples</b>Each concept has a dropdown of worked examples with real numbers.</div>
@@ -312,7 +312,7 @@ footer.end{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);col
   <section class="map" aria-label="How the levels connect">
     <h2>How the levels connect</h2>
     <p>Arrows point from a level to the levels that use it. Hover or tap a level to light up its prerequisites.</p>
-    <svg id="map" viewBox="0 0 970 300" role="img" aria-label="Dependency map of the 13 levels"></svg>
+    <svg id="map" viewBox="0 0 970 300" role="img" aria-label="Dependency map of the 14 levels"></svg>
   </section>
 </header>
 
@@ -1424,8 +1424,152 @@ F = BC + AB = B(A + C)</div><figure class="fig" data-fig="kmap"></figure></div><
   </div>
 </section>
 
+<!-- ================= L13 ================= -->
+<section class="level" id="L13" data-lv="13">
+  <div class="lv-head"><div class="lv-num">13</div><h2>Control systems</h2><p class="lv-why">Feedback measures the output, compares it with the target and acts on the difference, so a system holds its target even when the plant is uncertain and the world pushes back. It is Level 05's transfer functions and poles wrapped in a loop. This level keeps only the essentials of your EE 4314 course.</p></div>
+  <div class="lv-meta"></div>
+
+  <article class="card core">
+    <header><span class="tier t-core">Core</span><h3>Closing the loop</h3></header>
+    <p class="big">A controller C(s) turns the error e = r − y into a drive signal for the plant G(s). Closing the loop moves the poles, which is how feedback makes a system faster, more accurate and less sensitive, or unstable.</p>
+    <div class="eq"><span><span class="lbl">loop gain</span>L = CG</span><span><span class="lbl">closed loop</span>T = <span class="fr"><span>L</span><span>1 + L</span></span></span><span><span class="lbl">sensitivity</span>S = <span class="fr"><span>1</span><span>1 + L</span></span></span></div>
+    <figure class="fig" data-fig="loopbd"></figure>
+    <ul>
+      <li>Where |L| is large, T ≈ 1 and S ≈ 0: the output follows the reference, and disturbances and plant errors shrink by a factor of |1 + L|.</li>
+      <li>The closed-loop poles are the roots of <span class="m">1 + L(s) = 0</span>, the characteristic equation. Every design method in the course is a way of placing them.</li>
+      <li>The costs: high gain plus lag makes the loop oscillate, and sensor noise passes straight to the output. Feedback is only as good as its measurement.</li>
+      <li>You have met this loop before: an op-amp (Level 08) is a huge gain A with feedback fraction β, so its closed-loop gain A/(1 + Aβ) ≈ 1/β.</li>
+    </ul>
+    <details class="ex"><summary>Example <span class="cnt">1</span></summary><div class="body">
+      <div class="exi"><h4>Proportional control of motor speed</h4><div class="work">Plant G = 1/(s + 1): one pole at −1, time constant 1 s
+P control C = K = 9, so L = 9/(s + 1)
+T = L/(1 + L) = 9/(s + 10)
+  the pole moves from −1 to −10: ten times faster (τ = 0.1 s)
+  T(0) = 9/10: the speed settles at 90% of the target
+  a load torque's effect shrinks by 1 + K = 10</div><p>Raising K shrinks the 10% error as 1/(1 + K) but never removes it. Removing it takes integral action (the PID card below).</p></div>
+    </div></details>
+  </article>
+
+  <article class="card core">
+    <header><span class="tier t-core">Core</span><h3>Pole locations are the spec sheet</h3></header>
+    <p class="big">Most loops behave like a second-order system dominated by one complex pole pair. Where that pair sits sets the overshoot, the speed and the settling time.</p>
+    <div class="eq"><span>T(s) = <span class="fr"><span>ω<sub>n</sub>²</span><span>s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²</span></span></span><span><span class="lbl">poles</span>s = −σ ± jω<sub>d</sub></span><span><span class="lbl">decay</span>σ = ζω<sub>n</sub></span><span><span class="lbl">ringing</span>ω<sub>d</sub> = ω<sub>n</sub>√(1 − ζ²)</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Spec</th><th>Formula</th><th>Set by</th></tr></thead>
+      <tbody>
+        <tr><td><b>Overshoot</b></td><td class="m">M<sub>p</sub> = exp(−πζ/√(1 − ζ²))</td><td>The pole angle: ζ = cos θ. ζ = 0.5 gives 16%, ζ = 0.7 gives 5%.</td></tr>
+        <tr><td><b>Rise time</b></td><td class="m">t<sub>r</sub> ≈ 1.8/ω<sub>n</sub></td><td>Distance from the origin, ω<sub>n</sub></td></tr>
+        <tr><td><b>Peak time</b></td><td class="m">t<sub>p</sub> = π/ω<sub>d</sub></td><td>Height above the real axis, ω<sub>d</sub></td></tr>
+        <tr><td><b>Settling time</b></td><td class="m">t<sub>s</sub> ≈ 4.6/σ (1%), 4/σ (2%)</td><td>Distance from the jω axis, σ</td></tr>
+      </tbody></table></div>
+    <figure class="fig" data-fig="specs"></figure>
+    <ul>
+      <li><b>Stable</b> means every closed-loop pole is in the left half-plane (Level 05). The Routh test checks this without solving: <span class="m">s³ + a₂s² + a₁s + a₀</span> is stable exactly when every a &gt; 0 and <span class="m">a₂a₁ &gt; a₀</span>.</li>
+      <li>Poles at least 5× farther left than the dominant pair barely matter. A zero near the pair adds overshoot, and a right-half-plane zero makes the response start off the wrong way.</li>
+    </ul>
+    <div class="fix"><span class="tier t-fix">Fixed</span><p>HW 2 · Q2(b): your poles −2/3 ± j0.745 were right, but ζ = σ/ω<sub>n</sub> = 0.667 (here ω<sub>n</sub> = 1), not 0.44, so the overshoot is about 6%, not 21%. Measured from the jω axis, the pole angle's <b>sine</b> is ζ; measured from the negative real axis, its <b>cosine</b> is.</p></div>
+    <details class="ex"><summary>Examples <span class="cnt">2</span></summary><div class="body">
+      <div class="exi"><h4>Reading the specs off T(s)</h4><div class="work">T = 25/(s² + 6s + 25)
+ω<sub>n</sub>² = 25 → ω<sub>n</sub> = 5;   2ζω<sub>n</sub> = 6 → ζ = 0.6
+poles −3 ± 4j  (σ = 3, ω<sub>d</sub> = 4)
+M<sub>p</sub> = exp(−π·0.6/0.8) = 9.5%
+t<sub>p</sub> = π/4 = 0.79 s,   t<sub>r</sub> ≈ 1.8/5 = 0.36 s
+t<sub>s</sub> ≈ 4.6/3 = 1.5 s (1%)</div></div>
+      <div class="exi"><h4>How much gain before it oscillates?</h4><div class="work">G = 1/(s + 1)³ with P control K
+1 + KG = 0 → s³ + 3s² + 3s + (1 + K) = 0
+Routh: need 3·3 &gt; 1 + K → K &lt; 8
+At K = 8: (s + 3)(s² + 3) = 0 → poles ±j1.73
+  it rings forever with period 2π/1.73 = 3.63 s</div><p>K<sub>u</sub> = 8 and P<sub>u</sub> = 3.63 s are exactly what Ziegler–Nichols tuning starts from (next card). Check it in the lab below.</p></div>
+    </div></details>
+  </article>
+
+  <article class="card core">
+    <header><span class="tier t-core">Core</span><h3>PID and steady-state error</h3></header>
+    <p class="big">P reacts to the present error, I to its accumulated past, D to its trend. Nearly every industrial loop is some subset of these three terms.</p>
+    <div class="eq"><span>u = k<sub>P</sub>e + k<sub>I</sub>∫e dt + k<sub>D</sub><span class="fr"><span>de</span><span>dt</span></span></span><span><span class="lbl">s-domain</span>C(s) = k<sub>P</sub> + <span class="fr"><span>k<sub>I</sub></span><span>s</span></span> + k<sub>D</sub>s</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Term</th><th>What it does</th><th>Side effect</th></tr></thead>
+      <tbody>
+        <tr><td><b>P</b></td><td>Faster response, smaller step error</td><td>Some error always remains; too much gain overshoots, then oscillates</td></tr>
+        <tr><td><b>I</b></td><td>Adds an integrator, so the step error goes to zero</td><td>Adds lag and overshoot; winds up while the actuator is saturated</td></tr>
+        <tr><td><b>D</b></td><td>Adds damping (phase lead), cutting overshoot</td><td>Amplifies sensor noise, so real controllers low-pass filter it</td></tr>
+      </tbody></table></div>
+    <ul>
+      <li><b>System type</b> is the number of integrators in L(s). With unity feedback, type 0 leaves a step error of <span class="m">1/(1 + L(0))</span>; type 1 tracks a step exactly and a ramp with error <span class="m">1/K<sub>v</sub></span>, where <span class="m">K<sub>v</sub> = lim<sub>s→0</sub> sL(s)</span>; type 2 tracks a ramp exactly.</li>
+      <li>These all come from the final value theorem, <span class="m">e<sub>ss</sub> = lim<sub>s→0</sub> sE(s)</span>, which only holds when the closed loop is stable.</li>
+      <li><b>Ziegler–Nichols</b>: raise P alone until the loop rings steadily (gain K<sub>u</sub>, period P<sub>u</sub>), then set <span class="m">k<sub>P</sub> = 0.6K<sub>u</sub></span>, <span class="m">T<sub>I</sub> = P<sub>u</sub>/2</span>, <span class="m">T<sub>D</sub> = P<sub>u</sub>/8</span>, with k<sub>I</sub> = k<sub>P</sub>/T<sub>I</sub> and k<sub>D</sub> = k<sub>P</sub>T<sub>D</sub>. The result is aggressive: a starting point to refine, not a final answer.</li>
+    </ul>
+    <div class="fix"><span class="tier t-fix">Fixed</span><p>HW 2 · Q8(c): the step error is 0.5, not 0. GD is type 1, but the type-1 shortcut assumes <b>unity</b> feedback. In that problem the integrator forces 2y = r, so y settles at r/2. When the feedback path is not 1, evaluate <span class="m">1 − T(0)</span> directly.</p></div>
+    <div class="fix"><span class="tier t-fix">Fixed</span><p>The ultimate-gain table in your PID lecture slides lists k<sub>P</sub> = <s>1.6K<sub>u</sub></s> for PID. Ziegler and Nichols' rule, and nearly every other reference, uses <b>0.6K<sub>u</sub></b> (just above the PI row's 0.45K<sub>u</sub>). If the table shows up on an exam, ask which value your instructor expects.</p></div>
+    <details class="ex"><summary>Examples <span class="cnt">2</span></summary><div class="body">
+      <div class="exi"><h4>Steady-state error from the type</h4><div class="work">L = 10/(s(s + 2)): one integrator → type 1
+closed loop: s² + 2s + 10 = 0 → poles −1 ± 3j (stable)
+step:  e<sub>ss</sub> = 0
+ramp:  K<sub>v</sub> = lim s·L = 10/2 = 5 → e<sub>ss</sub> = 1/5 = 0.2</div></div>
+      <div class="exi"><h4>Ziegler–Nichols on the three-lag plant</h4><div class="work">G = 1/(s + 1)³: K<sub>u</sub> = 8, P<sub>u</sub> = 3.63 s (previous card)
+k<sub>P</sub> = 0.6 × 8 = 4.8
+T<sub>I</sub> = 3.63/2 = 1.81 s → k<sub>I</sub> = 4.8/1.81 = 2.65
+T<sub>D</sub> = 3.63/8 = 0.45 s → k<sub>D</sub> = 4.8 × 0.45 = 2.2
+result: zero step error, about 40% overshoot</div><p>Set these in the lab below, then try to beat them. Lowering k<sub>I</sub> to about 1.5 cuts the overshoot to about 26% and even settles sooner; go much lower and a slow pole near the origin makes the last few percent creep in.</p></div>
+    </div></details>
+  </article>
+
+  <article class="labx" data-lab="pid">
+    <header><span class="tier t-lab">Lab</span><h3>PID loop bench</h3></header>
+    <p class="goal">On the three-lag plant, raise k<sub>P</sub> with the other gains at zero: the error shrinks while the overshoot grows. Predict the k<sub>P</sub> where it starts to ring forever, then add k<sub>I</sub> to remove the error and k<sub>D</sub> to calm the overshoot.</p>
+    <div class="lab-grid">
+      <div class="ctl">
+        <label>Plant G(s)<select id="pd_p"><option value="1">Motor speed: 1/(s + 1)</option><option value="2">Motor position: 1/(s(s + 1))</option><option value="3" selected>Three lags: 1/(s + 1)³</option></select></label>
+        <label><span class="row"><span>k<sub>P</sub> (proportional) </span><output id="pd_kpo"></output></span><input type="range" id="pd_kp" min="0" max="12" step="0.1" value="2"></label>
+        <label><span class="row"><span>k<sub>I</sub> (integral) </span><output id="pd_kio"></output></span><input type="range" id="pd_ki" min="0" max="5" step="0.05" value="0"></label>
+        <label><span class="row"><span>k<sub>D</sub> (derivative) </span><output id="pd_kdo"></output></span><input type="range" id="pd_kd" min="0" max="5" step="0.05" value="0"></label>
+        <label class="chk"><input type="checkbox" id="pd_w"> <span>Load disturbance halfway through</span></label>
+        <div class="readout"><div class="hot"><span>Verdict</span><b id="pd_v"></b></div><div><span>Overshoot</span><b id="pd_os"></b></div><div><span>Settling time (2%)</span><b id="pd_ts"></b></div><div><span>Steady-state error</span><b id="pd_e"></b></div><div style="grid-column:1/-1"><span>Closed-loop poles</span><b id="pd_pl"></b></div></div>
+      </div>
+      <div style="display:grid;gap:8px;min-width:0"><canvas class="plot" id="pd_c"></canvas>
+      <div class="keyrow"><span><i style="background:var(--copper)"></i>output y(t)</span><span><i style="background:var(--plot-axis)"></i>target r = 1</span><span><i style="background:var(--warn)"></i>load disturbance</span></div></div>
+    </div>
+    <p class="insight" id="pd_ins"></p>
+  </article>
+
+  <article class="card">
+    <header><span class="tier t-build">Build</span><h3>Gain and phase margins</h3></header>
+    <p class="big">A loop goes unstable when L(jω) = −1: unity gain plus a 180° flip turns every correction into a push the wrong way. The margins say how far the loop is from that point, read straight off the Bode plot of L (Level 06).</p>
+    <div class="eq"><span><span class="lbl">gain margin</span>GM = 1/|L(jω<sub>180</sub>)|</span><span><span class="lbl">phase margin</span>PM = 180° + ∠L(jω<sub>c</sub>)</span><span><span class="lbl">rule of thumb</span>ζ ≈ PM/100</span></div>
+    <figure class="fig" data-fig="margins"></figure>
+    <ul>
+      <li>ω<sub>c</sub> is the crossover where |L| = 1 (0 dB); ω<sub>180</sub> is where the phase reaches −180°. GM is how much the gain can grow before oscillation; PM is how much extra lag the loop can absorb.</li>
+      <li>Aim for a PM of 45° to 60° and a GM of at least 6 dB (×2). A PM of 30° means ζ ≈ 0.3, about 37% overshoot.</li>
+      <li>A time delay T adds lag ωT without changing |L|, so it eats phase margin directly. That is why slow sensors and sampling make loops ring.</li>
+    </ul>
+    <div class="fix"><span class="tier t-fix">Fixed</span><p>HW 4 · Q2(d): the phase margin is 75.5°, not 104.47°. The denominator −1 + j3.875 sits in the second quadrant, so its angle is 180° − 75.5° = 104.5° and ∠L = −104.5°. A calculator's tan⁻¹ only returns angles between −90° and 90°, so always check the quadrant (or use atan2).</p></div>
+    <details class="ex"><summary>Example <span class="cnt">1</span></summary><div class="body">
+      <div class="exi"><h4>Margins of L = 2/(s(s + 1)(s + 2))</h4><div class="work">∠L = −90° − tan⁻¹ω − tan⁻¹(ω/2) = −180° → ω<sub>180</sub> = √2 = 1.41 rad/s
+|L(j√2)| = 2/(√2·√3·√6) = 1/3 → GM = 3 (9.5 dB)
+|L| = 1 at ω<sub>c</sub> ≈ 0.75 rad/s, where ∠L = −147° → PM ≈ 33°
+ζ ≈ 0.33 predicts about 34% overshoot (the real step: 39%)</div><p>GM = 3 means the gain could triple, to 6, before the loop oscillates: the gain margin is K<sub>u</sub>/K.</p></div>
+    </div></details>
+  </article>
+
+  <div class="ctx">
+    <header><span class="tier t-ctx">Context</span><h3>The rest of the toolbox</h3></header>
+    <ul>
+      <li><b>Root locus</b> plots the closed-loop poles as one gain K runs from 0 to ∞. Branches start at the open-loop poles and end at the zeros (or at infinity), so you can read off the K that gives the damping you want, or the K where the loop goes unstable.</li>
+      <li><b>Lead and lag compensators</b>, C = K(s + z)/(s + p). Lead (z &lt; p) adds phase near crossover like a filtered PD, buying phase margin. Lag (z &gt; p) raises the low-frequency gain like a PI, cutting steady-state error.</li>
+      <li><b>State space</b>, ẋ = Ax + Bu. Full-state feedback u = −Kx can place every closed-loop pole at once when the system is controllable, and an observer estimates the states you cannot measure.</li>
+    </ul>
+  </div>
+
+  <div class="recall"><h4>Recall check</h4>
+    <details><summary>Why does a large loop gain make the output follow the reference even when the plant drifts?</summary><p>T = L/(1 + L) ≈ 1 when |L| ≫ 1, and plant changes and disturbances are divided by |1 + L|. The price is a loop that sits closer to instability.</p></details>
+    <details><summary>The closed-loop poles are at −2 ± 4j. Roughly what overshoot and 2% settling time?</summary><p>ω<sub>n</sub> = √20 = 4.47 and ζ = 2/4.47 = 0.45, so M<sub>p</sub> ≈ 21%. t<sub>s</sub> ≈ 4/σ = 4/2 = 2 s.</p></details>
+    <details><summary>A type 0 loop with L(0) = 4 follows a unit step. What is the error, and what removes it?</summary><p>e<sub>ss</sub> = 1/(1 + 4) = 0.2 (20%). Integral action adds an integrator, making the loop type 1, which drives the step error to zero.</p></details>
+    <details><summary>One loop has 30° of phase margin, another has 60°. Which overshoots more, and by roughly how much?</summary><p>The 30° loop: ζ ≈ 0.3 gives about 37% overshoot, against ζ ≈ 0.6 and about 10% for the 60° loop.</p></details>
+  </div>
+</section>
+
 <footer class="end">
-  <p>Built from your Foundational EE notes. Cards marked <em class="tier t-fix">Fixed</em> correct something in the notes; cards marked <em class="tier t-add">Added</em> fill a gap. Your "I know this" ticks are saved in this browser only.</p>
+  <p>Built from your Foundational EE notes, plus your EE 4314 course for Level 13. Cards marked <em class="tier t-fix">Fixed</em> correct something in the notes or coursework; cards marked <em class="tier t-add">Added</em> fill a gap. Your "I know this" ticks are saved in this browser only.</p>
 </footer>
 </main>
 </div>
@@ -1515,7 +1659,8 @@ const LV=[
  {n:'Digital systems',s:'Digital systems',pre:[7],p:[3,210]},
  {n:'Fabrication & IC design',s:'Fab & IC design',pre:[7,9],p:[4,250]},
  {n:'Probability & noise',s:'Probability & noise',pre:[],p:[1,250]},
- {n:'Antennas & RF',s:'Antennas & RF',pre:[0,4,11],p:[5,190]}
+ {n:'Antennas & RF',s:'Antennas & RF',pre:[0,4,11],p:[5,190]},
+ {n:'Control systems',s:'Control systems',pre:[5,6,8],p:[5,110]}
 ];
 const post=LV.map((_,i)=>LV.map((l,j)=>l.pre.includes(i)?j:-1).filter(j=>j>=0));
 function ancestors(i,set){set=set||new Set();LV[i].pre.forEach(p=>{if(!set.has(p)){set.add(p);ancestors(p,set);}});return set;}
@@ -1528,7 +1673,7 @@ function saveM(){try{localStorage.setItem('fee-mastered',JSON.stringify([...mast
 const rail=$('rail');
 LV.forEach((l,i)=>{const li=document.createElement('li');li.dataset.i=i;li.innerHTML='<a href="#L'+i+'"><span class="pad">'+pad(i)+'</span><span class="nm">'+l.s.replace(/&/g,'&amp;')+'</span></a>';rail.appendChild(li);
   li.addEventListener('mouseenter',()=>hl(i));li.addEventListener('mouseleave',()=>hl(-1));});
-function syncProgress(){[...rail.children].forEach((li,i)=>li.classList.toggle('done',mastered.has(i)));out('progTxt',mastered.size+' of 13 levels marked as known');const b=$('progBar');if(b)b.style.width=(mastered.size/13*100)+'%';}
+function syncProgress(){[...rail.children].forEach((li,i)=>li.classList.toggle('done',mastered.has(i)));out('progTxt',mastered.size+' of '+LV.length+' levels marked as known');const b=$('progBar');if(b)b.style.width=(mastered.size/LV.length*100)+'%';}
 
 document.querySelectorAll('section.level').forEach(sec=>{
   const i=+sec.dataset.lv;const m=sec.querySelector('.lv-meta');if(!m)return;
@@ -1547,9 +1692,9 @@ function drawMap(){
   const svg=$('map');if(!svg)return;svg.innerHTML='';
   const w=152,h=34,X=d=>6+d*160;
   const eg=document.createElementNS(NS,'g');svg.appendChild(eg);
-  LV.forEach((l,j)=>l.pre.forEach(i=>{const a=LV[i].p,b=l.p;const x1=X(a[0])+w,y1=a[1]+h/2,x2=X(b[0]),y2=b[1]+h/2;const mx=(x1+x2)/2;
-    const p=document.createElementNS(NS,'path');p.setAttribute('d','M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+(x2-4)+','+y2);p.setAttribute('class','edge');p.dataset.a=i;p.dataset.b=j;eg.appendChild(p);
-    const ar=document.createElementNS(NS,'path');ar.setAttribute('d','M'+(x2-8)+','+(y2-4)+' L'+(x2-1)+','+y2+' L'+(x2-8)+','+(y2+4)+'Z');ar.setAttribute('class','edge');ar.style.fill='var(--line)';ar.dataset.a=i;ar.dataset.b=j;eg.appendChild(ar);}));
+  LV.forEach((l,j)=>l.pre.forEach(i=>{const a=LV[i].p,b=l.p;const same=a[0]===b[0];const x1=same?X(a[0])+w/2:X(a[0])+w,y1=same?a[1]+h:a[1]+h/2,x2=same?x1:X(b[0]),y2=same?b[1]:b[1]+h/2;const mx=(x1+x2)/2;
+    const p=document.createElementNS(NS,'path');p.setAttribute('d',same?'M'+x1+','+y1+' L'+x2+','+(y2-4):'M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+(x2-4)+','+y2);p.setAttribute('class','edge');p.dataset.a=i;p.dataset.b=j;eg.appendChild(p);
+    const ar=document.createElementNS(NS,'path');ar.setAttribute('d',same?'M'+(x2-4)+','+(y2-8)+' L'+x2+','+(y2-1)+' L'+(x2+4)+','+(y2-8)+'Z':'M'+(x2-8)+','+(y2-4)+' L'+(x2-1)+','+y2+' L'+(x2-8)+','+(y2+4)+'Z');ar.setAttribute('class','edge');ar.style.fill='var(--line)';ar.dataset.a=i;ar.dataset.b=j;eg.appendChild(ar);}));
   LV.forEach((l,i)=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','node');g.dataset.i=i;g.setAttribute('tabindex','0');g.setAttribute('role','link');g.setAttribute('aria-label','Level '+i+': '+l.n);
     const x=X(l.p[0]),y=l.p[1];
     g.innerHTML='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7"></rect><text class="n" x="'+(x+8)+'" y="'+(y+21)+'">'+pad(i)+'</text><text x="'+(x+28)+'" y="'+(y+21.5)+'" style="font-size:12px">'+l.s.replace(/&/g,'&amp;')+'</text>'+(mastered.has(i)?'<circle cx="'+(x+w-9)+'" cy="'+(y+9)+'" r="4" style="fill:var(--ok)"></circle>':'');
@@ -1574,7 +1719,7 @@ function onScroll(){let cur=-1;for(const s of secs){if(s.getBoundingClientRect()
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 // filters
-const notes={all:'Showing every card, lab and recall check.',core:'Showing only Core cards: the minimum to understand each level.',fix:'Showing only the places where your notes had an error or typo.'};
+const notes={all:'Showing every card, lab and recall check.',core:'Showing only Core cards: the minimum to understand each level.',fix:'Showing only the places where your notes or coursework had an error or typo.'};
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
   document.body.classList.remove('f-core','f-fix');if(b.dataset.filter!=='all')document.body.classList.add('f-'+b.dataset.filter);
@@ -1896,6 +2041,79 @@ function zig(x1,y1,x2,y2){const n=6,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/
   const F=frame(cv,{x:[1,1e5],xlog:true,y:[-200,40],yticks:[40,0,-40,-80,-120,-160,-200],xl:'distance (m)',yl:'dBm',xf:v=>si(v,'m')});if(!F)return;
   F.hline(N,css('warn'),[5,4],1.6);F.curve(radar,css('violet'),{w:2,dash:[6,4]});F.curve(pr,css('copper'),{w:2.6});F.dot(R,pr(R),css('copper'));}
  bind(['lk_p','lk_g','lk_f','lk_r','lk_b'],draw);reg(draw);})();
+
+/* ================= LAB Q: PID loop ================= */
+(function(){const cv=$('pd_c');if(!cv)return;
+ // polynomials are coefficient arrays, highest power first
+ const pmul=(a,b)=>{const r=new Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return r;};
+ const padd=(a,b)=>{const n=Math.max(a.length,b.length),r=new Array(n).fill(0);a.forEach((x,i)=>r[n-a.length+i]+=x);b.forEach((x,i)=>r[n-b.length+i]+=x);return r;};
+ const trim=a=>{let i=0;while(i<a.length-1&&Math.abs(a[i])<1e-12)i++;return a.slice(i);};
+ function roots(c){c=trim(c);const n=c.length-1;if(n<1)return [];const a=c.map(v=>v/c[0]);   // Durand-Kerner
+  let R=1;for(let i=1;i<=n;i++)R=Math.max(R,Math.pow(Math.abs(a[i]),1/i));
+  let z=[];for(let i=0;i<n;i++){const t=2*Math.PI*i/n+0.4;z.push([R*Math.cos(t),R*Math.sin(t)]);}
+  const ev=(re,im)=>{let pr=1,pi=0;for(let k=1;k<=n;k++){const nr=pr*re-pi*im+a[k],ni=pr*im+pi*re;pr=nr;pi=ni;}return [pr,pi];};
+  for(let it=0;it<800;it++){let mx=0;z=z.map((zi,i)=>{const [nr,ni]=ev(zi[0],zi[1]);let dr=1,di=0;z.forEach((zj,j)=>{if(j!==i){const xr=zi[0]-zj[0],xi=zi[1]-zj[1];const tr=dr*xr-di*xi;di=dr*xi+di*xr;dr=tr;}});
+    const m=dr*dr+di*di||1e-30,qr=(nr*dr+ni*di)/m,qi=(ni*dr-nr*di)/m;mx=Math.max(mx,Math.hypot(qr,qi));return [zi[0]-qr,zi[1]-qi];});if(mx<1e-13)break;}
+  return z.map(p=>({re:p[0],im:p[1]}));}
+ // step response of a strictly proper num/den (controllable canonical form, RK4)
+ function sim(num,den,T,dt){const n=den.length-1,a=den.map(v=>v/den[0]),b=new Array(n).fill(0);num.forEach((v,i)=>b[n-num.length+i]=v/den[0]);
+  const f=x=>{const d=new Array(n);for(let i=0;i<n-1;i++)d[i]=x[i+1];let s=1;for(let k=0;k<n;k++)s-=a[n-k]*x[k];d[n-1]=s;return d;};
+  const yo=x=>{let s=0;for(let k=0;k<n;k++)s+=b[n-1-k]*x[k];return s;};
+  let x=new Array(n).fill(0);const N=Math.round(T/dt),y=[0];
+  for(let i=0;i<N;i++){const k1=f(x),k2=f(x.map((v,j)=>v+dt/2*k1[j])),k3=f(x.map((v,j)=>v+dt/2*k2[j])),k4=f(x.map((v,j)=>v+dt*k3[j]));x=x.map((v,j)=>v+dt/6*(k1[j]+2*k2[j]+2*k3[j]+k4[j]));const v=yo(x);if(!isFinite(v)||Math.abs(v)>1e4)break;y.push(v);}
+  return y;}
+ const PL={'1':{N:[1],D:[1,1],T:10},'2':{N:[1],D:[1,1,0],T:30},'3':{N:[1],D:[1,3,3,1],T:40}};
+ const W=-0.5;   // load disturbance, a step at the plant input
+ const sg=v=>{const a=Math.abs(v);return a<1e-6?'0.00':(v<0?'−':'')+(a<0.01?a.toFixed(3):a.toFixed(2));};
+ function poleTxt(r){const tok=[];r.forEach(p=>{const real=Math.abs(p.im)<1e-3*Math.max(1,Math.abs(p.re));if(real)tok.push(sg(p.re));else if(p.im>0)tok.push(sg(p.re)+'\u00a0±\u00a0'+p.im.toFixed(2)+'j');});
+  const out=[];tok.forEach(t=>{const l=out[out.length-1];if(l&&l.t===t)l.k++;else out.push({t,k:1});});return out.map(o=>o.t+(o.k>1?' (×'+o.k+')':'')).join(', ');}
+ function draw(){const pk=$('pd_p').value,P=PL[pk],noD=pk==='1';
+  const kp=+$('pd_kp').value,ki=+$('pd_ki').value,kd=noD?0:+$('pd_kd').value,dist=$('pd_w').checked;
+  $('pd_kd').disabled=noD;out('pd_kpo',fx(kp,1));out('pd_kio',fx(ki,2));out('pd_kdo',noD?'off':fx(kd,2));
+  let den,nr,nw;   // T = CG/(1 + CG) from r; G/(1 + CG) from a load at the plant input
+  if(ki>0){den=padd(pmul([1,0],P.D),pmul(P.N,[kd,kp,ki]));nr=pmul(P.N,[kd,kp,ki]);nw=pmul(P.N,[1,0]);}
+  else{den=padd(P.D,pmul(P.N,[kd,kp]));nr=pmul(P.N,[kd,kp]);nw=P.N.slice();}
+  den=trim(den);nr=trim(nr);
+  const rts=roots(den).sort((p,q)=>q.re-p.re),mxr=rts.length?rts[0].re:-1;
+  const off=kp===0&&ki===0&&kd===0;
+  const st=off?'off':mxr>1e-6?'un':mxr>-1e-6?'mar':'ok';
+  const big=Math.max(0.1,...rts.map(p=>Math.hypot(p.re,p.im))),dt=Math.min(P.T/4000,0.25/big);
+  const td=P.T/2,i0=Math.round(td/dt);
+  const yr=sim(nr,den,P.T,dt);let y=yr.slice();
+  if(dist&&st!=='un'){const yw=sim(nw,den,P.T-td,dt);y=y.map((v,i)=>i>=i0&&i-i0<yw.length?v+W*yw[i-i0]:v);}
+  const yf=st==='ok'?nr[nr.length-1]/den[den.length-1]:0,ess=(1-yf)*100;
+  let os=0,ts=null,settled=true;
+  if(st==='ok'){let mx=-1e9;for(let i=0;i<=i0&&i<yr.length;i++)mx=Math.max(mx,yr[i]);os=yf>1e-9?Math.max(0,(mx-yf)/yf*100):0;
+   let last=-1;for(let i=Math.min(i0,yr.length-1);i>=0;i--){if(Math.abs(yr[i]-yf)>0.02*Math.abs(yf)){last=i;break;}}settled=last<i0;ts=(last+1)*dt;}
+  out('pd_v',{ok:'Stable',mar:'Marginal: rings forever',un:'Unstable',off:'No control'}[st]);
+  out('pd_os',st==='ok'?(os<0.05?'none':fx(os,1)+'%'):'—');
+  out('pd_ts',st==='ok'&&yf>1e-9?(settled?fx(ts,1)+' s':'> '+td+' s'):'—');
+  out('pd_e',st==='ok'?(Math.abs(ess)<0.05?'0':fx(ess,1)+'%'):'—');
+  out('pd_pl',poleTxt(rts));
+  // what to notice
+  let ins='';
+  if(st==='off')ins='Every gain is zero, so the controller sends nothing and the output never moves. Raise k<sub>P</sub>.';
+  else if(st==='un')ins='Unstable: a closed-loop pole sits at Re(s) = +'+fx(mxr,3)+', in the right half-plane, so each correction overshoots more than the last. Lower the gains'+(noD?'.':' or add k<sub>D</sub> for damping.')+(pk==='3'&&ki===0&&kd===0?' With P alone this plant goes unstable above K<sub>u</sub> = 8.':'');
+  else if(st==='mar'){const w0=Math.abs(rts[0].im);if(w0<1e-3)ins='On the edge: a closed-loop pole sits at s = 0, so nothing pulls the output back to the target and it drifts with any push. Add k<sub>P</sub>.';else ins='On the edge: poles sit on the jω axis at ±j'+fx(w0,2)+', so the output rings forever with period '+fx(2*Math.PI/w0,2)+' s.'+(pk==='3'&&ki===0&&kd===0?' That is K<sub>u</sub> = 8 and P<sub>u</sub> = 3.63 s, where Ziegler–Nichols starts. Try its PID: k<sub>P</sub> = 4.8, k<sub>I</sub> = 2.65, k<sub>D</sub> = 2.2.':'');}
+  else{
+   if(ki===0&&ess>=0.05)ins=(kd>0?'P and D alone leave a ':'P alone leaves a ')+fx(ess,1)+'% error: the controller only pushes while there is error, so some has to remain to hold the output up. Raising k<sub>P</sub> shrinks it as 1/(1 + k<sub>P</sub>G(0)); k<sub>I</sub> removes it.';
+   else if(ki===0)ins='No step error even without k<sub>I</sub>: the motor-position plant already contains an integrator, so the loop is type 1.';
+   else ins='Integral action makes the loop type 1, so the step error goes to zero.';
+   const cp=rts.find(p=>Math.abs(p.im)>1e-3),dom=cp?-cp.re/Math.hypot(cp.re,cp.im):null;
+   const fixit=[noD?'':'add k<sub>D</sub>',ki>0?'lower k<sub>I</sub>':'lower k<sub>P</sub>'].filter(Boolean).join(' or ');
+   if(os>20)ins+=dom!==null&&dom<0.5?' The '+fx(os,0)+'% overshoot means lightly damped poles (ζ ≈ '+fx(dom,dom<0.05?3:2)+'): '+fixit+'.':' The '+fx(os,0)+'% overshoot comes from the zeros the controller adds, not from light damping: '+(ki>0?'lower k<sub>I</sub>.':'lower k<sub>D</sub>.');
+   if(dist){if(ki>0)ins+=' The load disturbance is pushed back to zero by the same integrator.';
+    else{const dw=Math.abs(W*nw[nw.length-1]/den[den.length-1]);ins+=' The load disturbance leaves a permanent offset of '+fx(dw,3)+(pk==='2'?': the plant\'s own integrator sits after the disturbance, so only k<sub>I</sub> in the controller removes it.':'; only k<sub>I</sub> removes it.');}}
+  }
+  html('pd_ins',ins);
+  let lo=-0.1,hi=1.4;
+  if(st==='un'){lo=-1;hi=3;}else{y.forEach(v=>{if(v<lo)lo=v;if(v>hi)hi=v;});hi=Math.min(hi+0.08,3);lo=Math.max(lo-0.05,-2);}
+  const F=frame(cv,{x:[0,P.T],y:[lo,hi],xl:'time (s)',yl:'output y'});if(!F)return;
+  F.hline(1,css('plot-axis'),[5,4],1.4);
+  if(dist)F.vline(td,css('warn'),[4,4],1.4);
+  const k=Math.max(1,Math.floor(y.length/700)),pts=[];for(let i=0;i<y.length;i+=k)pts.push([i*dt,y[i]]);
+  F.poly(pts,css('copper'),{w:2.4});}
+ bind(['pd_p','pd_kp','pd_ki','pd_kd','pd_w'],draw);reg(draw);})();
 
 })();
 </script>
@@ -2256,6 +2474,32 @@ F.anttypes=()=>{let s='';s+=Ln(45,20,45,60,C.cu,4)+Ln(45,66,45,106,C.cu,4)+T(45,
  return svg(370,135,s,'antenna types');};
 F.gamma=()=>svg(360,130,box(20,45,40,40,'Tx')+Ln(60,58,260,58,C.ink,2)+Ln(60,72,260,72,C.ink,2)+part('R',290,40,290,90)+Wr(260,58,275,58,275,40,290,40)+Wr(260,72,275,72,275,90,290,90)+
  arr(90,40,200,40,C.cu,2.4)+arr(200,95,130,95,C.wa,1.6)+T(145,32,'incident',{a:'middle',c:'mut'})+T(165,112,'reflected = Γ × incident',{a:'middle',c:'mut',s:'fill:var(--warn)'})+T(240,53,'Z₀ = 50 Ω',{a:'middle',c:'val',s:'font-size:11px'})+T(302,70,'Z_L',{c:'val'}),'reflection at a mismatched load');
+
+/* -------- Level 13 -------- */
+F.loopbd=()=>{const a=(x1,y1,x2,y2,c)=>arr(x1,y1,x2,y2,c||C.ink,1.6,7),sj=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="11" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.8"/>';
+ return svg(380,125,a(16,45,58,45)+sj(70,45)+a(81,45,108,45)+box(108,30,52,30,'C(s)')+a(160,45,193,45)+sj(205,45)+a(205,6,205,33,C.wa)+a(216,45,243,45)+box(243,30,52,30,'G(s)')+a(295,45,362,45)+
+  dot(330,45)+P('M330,45 V100 H70 V70',C.tr,1.8)+arr(70,72,70,57,C.tr,1.8,7)+
+  T(6,49,'r',{c:'val'})+T(50,38,'+')+T(76,73,'−',{s:'font-size:14px'})+T(94,39,'e',{c:'val'})+T(176,39,'u',{c:'val'})+T(212,16,'d (load)',{c:'mut',s:'fill:var(--warn)'})+T(368,49,'y',{c:'val'})+
+  T(134,76,'controller',{a:'middle',c:'mut',s:'font-size:10.5px'})+T(269,76,'plant',{a:'middle',c:'mut',s:'font-size:10.5px'})+T(200,117,'feedback: the measured output is subtracted',{a:'middle',c:'mut'}),'feedback loop block diagram');};
+F.specs=()=>{const z=0.4,wd=Math.sqrt(1-z*z),R=70,ox=135,oy=80,px=ox-R*z,py=oy-R*wd,qy=oy+R*wd,x_=(x,y)=>P('M'+(x-5)+','+(y-5)+' l10,10 m0,-10 l-10,10',C.cu,2.4);
+ let s=Ln(15,oy,165,oy,C.ax,1)+Ln(ox,10,ox,150,C.ax,1)+T(ox+5,20,'Im',{c:'mut'})+T(166,oy-6,'Re',{a:'end',c:'mut'})+T(14,20,'s-plane',{c:'mut'});
+ s+=Ln(ox,oy,px,py,C.ink,1.4)+T((ox+px)/2+6,(oy+py)/2,'ω_n',{c:'val'})+P('M'+(ox-20)+','+oy+' A20,20 0 0 1 '+(ox-20*z).toFixed(1)+','+(oy-20*wd).toFixed(1),C.vi,1.6)+T(ox-32,oy-8,'θ',{c:'val',s:'fill:var(--violet)'});
+ s+=Ln(px,oy,px,qy,C.mu,1.2,'3 3')+T(px-5,(oy+qy)/2+4,'ω_d',{a:'end',c:'val'})+Ln(px,qy,ox,qy,C.mu,1.2,'3 3')+T((px+ox)/2,qy-6,'σ',{a:'middle',c:'val'})+x_(px,py)+x_(px,qy)+T(14,146,'ζ = cos θ',{c:'lbl'});
+ const sd=z,yv=t=>1-Math.exp(-sd*t)*(Math.cos(wd*t)+sd/wd*Math.sin(wd*t)),tp=Math.PI/wd,mp=Math.exp(-sd*tp);let ts=0;for(let t=14;t>0;t-=0.01){if(Math.abs(yv(t)-1)>0.02){ts=t;break;}}
+ const p=mkP(205,15,160,105,[0,14],[0,1.4],{xt:[[0,'0'],[tp,'t_p'],[ts,'t_s']],yt:[[0,'0'],[1,'1']]});
+ s+=p.ax+p.pts([[0,1],[14,1]],C.ax,{w:1,dash:'4 3'})+Ln(p.X(tp),p.Y(1+mp),p.X(tp),p.Y(0),C.mu,1,'2 3')+Ln(p.X(ts),p.Y(1.12),p.X(ts),p.Y(0),C.mu,1,'2 3')+p.fn(yv,C.cu,{N:300})+
+  Ln(p.X(tp),p.Y(1),p.X(tp),p.Y(1+mp),C.te,2.6)+p.pt(tp,1+mp,C.cu,3.5)+T(p.X(tp)+6,p.Y(1+mp)-5,'M_p = '+Math.round(mp*100)+'%',{c:'val'})+T(285,162,'ζ = 0.4 step response',{a:'middle',c:'mut'});
+ return svg(380,170,s,'pole position and step response specs');};
+F.margins=()=>{const Lm=w=>20*Math.log10(2/(w*Math.sqrt(1+w*w)*Math.sqrt(4+w*w))),Lp=w=>-90-(Math.atan(w)+Math.atan(w/2))*180/Math.PI;
+ let lo=0.1,hi=4;for(let i=0;i<60;i++){const m=Math.sqrt(lo*hi);if(Lm(m)>0)lo=m;else hi=m;}const wc=Math.sqrt(lo*hi),w180=Math.SQRT2,pm=180+Lp(wc),gm=-Lm(w180);
+ const a=mkP(60,14,295,95,[0.1,4],[-30,25],{xlog:true,yt:[[20,'20'],[0,'0 dB'],[-20,'−20']],yl:'|L|'}),b=mkP(60,128,295,80,[0.1,4],[-240,-90],{xlog:true,xt:[[0.1,'0.1'],[1,'1'],[4,'4 rad/s']],yt:[[-90,'−90°'],[-180,'−180°']],yl:'∠L'});
+ let s=a.ax+b.ax+a.pts([[0.1,0],[4,0]],C.ax,{w:1,dash:'4 3'})+b.pts([[0.1,-180],[4,-180]],C.ax,{w:1,dash:'4 3'});
+ [wc,w180].forEach(w=>s+=Ln(a.X(w),14,a.X(w),208,C.mu,1,'2 3'));
+ s+=a.fn(Lm,C.cu,{N:200})+b.fn(Lp,C.vi,{N:200});
+ s+=Ln(a.X(w180),a.Y(-gm),a.X(w180),a.Y(0),C.te,3)+a.pt(w180,-gm,C.te,3.5)+T(a.X(w180)+7,a.Y(-gm/2)+4,'GM = '+gm.toFixed(1)+' dB',{c:'val',s:'fill:var(--teal)'});
+ s+=Ln(b.X(wc),b.Y(-180),b.X(wc),b.Y(-180+pm),C.te,3)+b.pt(wc,-180+pm,C.te,3.5)+T(b.X(wc)-7,b.Y(-180+pm/2)+4,'PM = '+Math.round(pm)+'°',{a:'end',c:'val',s:'fill:var(--teal)'});
+ s+=T(a.X(wc)-4,27,'ω_c',{a:'end',c:'mut'})+T(a.X(w180)+4,27,'ω_180',{c:'mut'});
+ return svg(380,232,s,'gain and phase margins on a Bode plot');};
 
 /* render */
 document.querySelectorAll('.fig[data-fig]').forEach(el=>{const f=F[el.dataset.fig];if(f){try{el.innerHTML=f()+(el.dataset.cap?'<figcaption>'+el.dataset.cap+'</figcaption>':'');}catch(e){el.remove();console.error('fig '+el.dataset.fig,e);}}else el.remove();});

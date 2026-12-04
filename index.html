@@ -44,7 +44,7 @@ h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;line-height:1.15;marg
 p{margin:0}
 [hidden]{display:none!important}
 
-/* ---------- site tabs (shared look across Home, EE, Neuroscience, Control Systems) ---------- */
+/* ---------- site tabs (shared look across Home, EE, Neuroscience) ---------- */
 .sitetabs{background:var(--surface);border-bottom:1px solid var(--line)}
 .sitetabs .in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .sitetabs .brand{font-family:var(--f-display);font-stretch:115%;font-weight:800;font-size:.95rem;letter-spacing:.02em;color:var(--ink);text-decoration:none;margin-right:auto}
@@ -52,7 +52,7 @@ p{margin:0}
 .sitetabs .tabs a{font-family:var(--f-display);font-weight:650;font-size:.92rem;text-decoration:none;color:var(--muted);padding:6px 14px;border-radius:7px}
 .sitetabs .tabs a:hover{color:var(--ink)}
 .sitetabs .tabs a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .14)}
-@media (max-width:600px){.sitetabs .in{padding:8px 16px;gap:8px}.sitetabs .brand{display:none}.sitetabs .tabs{width:100%}.sitetabs .tabs a{flex:1 1 auto;text-align:center;padding:6px 4px;font-size:.8rem;font-stretch:85%;line-height:1.25}}
+@media (max-width:600px){.sitetabs .in{padding:8px 16px;gap:8px}.sitetabs .brand{display:none}.sitetabs .tabs{width:100%}.sitetabs .tabs a{flex:1;text-align:center;padding:6px 6px}}
 
 /* ---------- shell + rail ---------- */
 .shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 24px 80px}
@@ -104,7 +104,6 @@ p{margin:0}
 a.chip:hover{border-color:var(--trace);color:var(--trace)}
 .chip i{font-style:normal;font-family:var(--f-mono);font-size:.7rem;color:var(--copper)}
 .chip.neuro i{color:var(--violet)}
-.chip.ctl i{color:var(--teal)}
 
 /* tiers */
 .tier{font-family:var(--f-mono);font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px;white-space:nowrap}
@@ -212,7 +211,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:v
 
 <nav class="sitetabs" aria-label="Study site"><div class="in">
   <a class="brand" href="./">Kyle's Study Site</a>
-  <div class="tabs"><a href="./" aria-current="page">Home</a><a href="ee/">Electrical Eng.</a><a href="neuroscience/">Neuroscience</a><a href="controls/">Control Systems</a></div>
+  <div class="tabs"><a href="./" aria-current="page">Home</a><a href="ee/">Electrical Eng.</a><a href="neuroscience/">Neuroscience</a></div>
 </div></nav>
 
 <div class="shell">
@@ -329,7 +328,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:v
         <li><b>Physics and devices:</b> <a class="chip" href="ee/#L0"><i>EE 00</i>Fields</a> <a class="chip" href="ee/#L7"><i>EE 07</i>Semiconductors</a></li>
         <li><b>Circuits:</b> <a class="chip" href="ee/#L1"><i>EE 01–04</i>Circuit laws to AC</a> <a class="chip" href="ee/#L8"><i>EE 08</i>Op-amps</a></li>
         <li><b>Chips:</b> <a class="chip" href="ee/#L9"><i>EE 09</i>Digital</a> <a class="chip" href="ee/#L10"><i>EE 10</i>Fab &amp; IC</a></li>
-        <li><b>Systems:</b> <a class="chip" href="ee/#L5"><i>EE 05–06</i>Signals, filters</a> <a class="chip" href="ee/#L12"><i>EE 11–12</i>Noise, RF</a></li>
+        <li><b>Systems:</b> <a class="chip" href="ee/#L5"><i>EE 05–06</i>Signals, filters</a> <a class="chip" href="ee/#L12"><i>EE 11–12</i>Noise, RF</a> <a class="chip" href="ee/#L13"><i>EE 13</i>Control</a></li>
       </ul></article>
   </div>
   <details class="ex"><summary><span class="k">Example</span>Dropping down a layer to find a bug</summary><div>
@@ -532,8 +531,8 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:v
         <li><b>Analog / mixed-signal:</b> <a class="chip" href="ee/#L8"><i>EE 08</i>Op-amps</a> <a class="chip" href="ee/#L6"><i>EE 06</i>Filters</a> <a class="chip" href="ee/#L11"><i>EE 11</i>Noise</a></li>
         <li><b>Digital / chips:</b> <a class="chip" href="ee/#L9"><i>EE 09</i>Digital</a> <a class="chip" href="ee/#L10"><i>EE 10</i>Fab &amp; IC</a></li>
         <li><b>RF / comms:</b> <a class="chip" href="ee/#L12"><i>EE 12</i>Antennas &amp; RF</a> <a class="chip" href="ee/#L5"><i>EE 05</i>Signals</a></li>
+        <li><b>Controls / robotics:</b> <a class="chip" href="ee/#L13"><i>EE 13</i>Control systems</a> <a class="chip" href="ee/#L5"><i>EE 05</i>Signals</a></li>
         <li><b>Neuroengineering:</b> <a class="chip" href="ee/#L8"><i>EE 08</i>Op-amps</a> <a class="chip neuro" href="neuroscience/#L1"><i>Neuro 01</i>The neuron</a></li>
-        <li><b>Controls / robotics:</b> <a class="chip" href="ee/#L5"><i>EE 05</i>Signals</a> <a class="chip" href="ee/#L3"><i>EE 03</i>Transients</a> <a class="chip ctl" href="controls/"><i>Controls</i>Full course tab</a></li>
       </ul></article>
   </div>
   <details class="ex"><summary><span class="k">Example</span>Turning coursework into resume lines</summary><div>
@@ -551,7 +550,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:v
   </div>
 </section>
 
-<footer>The big-picture companion to the <a href="ee/">Electrical Engineering</a>, <a href="neuroscience/">Neuroscience</a> and <a href="controls/">Control Systems</a> tabs. Company names are examples from public information as of late 2026, not a ranking. The "who works where" grid is a rough guide.</footer>
+<footer>The big-picture companion to the <a href="ee/">Electrical Engineering</a> and <a href="neuroscience/">Neuroscience</a> tabs. Company names are examples from public information as of late 2026, not a ranking. The "who works where" grid is a rough guide.</footer>
 </main>
 </div>
 
@@ -635,17 +634,16 @@ const C=[
  {id:'ctl',short:'Controls',n:'Controls & robotics',g:'br',lo:2,hi:5,
   one:'Make systems hold a target automatically using feedback: measure, compare, correct.',
   builds:'Flight controllers, robot arms, cruise control, grid frequency control, factory automation',
-  lv:[['L5','05','Signals & systems'],['L3','03','Transients'],['L8','08','Feedback']],
+  lv:[['L13','13','Control systems'],['L5','05','Signals & systems'],['L8','08','Feedback']],
   who:'Aerospace (Boeing, Lockheed Martin, SpaceX), automotive, robotics (Boston Dynamics, Tesla), industrial automation (Rockwell, Siemens, Emerson)',
-  hot:'Robotics and autonomy keep this growing. Your Control Systems tab covers the full course.',
-  ctl:true,
+  hot:'Robotics and autonomy keep this growing.',
   ex:['Tuning a drone in wind','A controls engineer models the drone as a set of transfer functions, designs a feedback loop that reads the gyroscope 1,000 times a second, and tunes it so a gust tilts the drone a few degrees instead of flipping it. Too aggressive and it oscillates; too gentle and it drifts.']},
  {id:'bio',short:'Biomed',n:'Biomedical & neuroengineering',g:'br',lo:1,hi:4,
   one:'Apply circuits and signals to the body: measuring it, imaging it, and stimulating it.',
   builds:'Pacemakers, cochlear implants, EEG and ECG systems, MRI, wearables, brain-computer interfaces',
   lv:[['L8','08','Op-amps'],['L6','06','Filters'],['L11','11','Noise']],
   who:'Medtronic, Boston Scientific, Abbott, GE HealthCare, Cochlear, neurotech (Neuralink, Synchron, Blackrock Neurotech), research hospitals',
-  hot:'Where your EE and Neuroscience tabs meet: the neuron on the Neuroscience tab is literally modeled as an RC circuit.',
+  hot:'Where your two tabs meet: the neuron on the Neuroscience tab is literally modeled as an RC circuit.',
   neuro:true,
   ex:['Recording a neuron','A brain-computer interface electrode picks up spikes of about 100 µV buried in noise. An EE designs a low-noise amplifier and band-pass filter (EE 06, 08) to pull them out, using microwatts so the implant does not heat tissue. The Hodgkin–Huxley model on the Neuroscience tab treats the cell membrane as a capacitor with voltage-controlled resistors.']}
 ];
@@ -654,7 +652,7 @@ const SIDE={en:['s-en','Energy','var(--energy)'],hw:['s-in','Info · hardware','
 /* S3 cards */
 const box={en:$('concEnergy'),hw:$('concHw'),sig:$('concSig'),br:$('concBr')};
 C.forEach(c=>{
-  const lv=c.lv.map(l=>'<a class="chip" href="ee/#'+l[0]+'"><i>EE '+l[1]+'</i>'+esc(l[2])+'</a>').join(' ')+(c.neuro?' <a class="chip neuro" href="neuroscience/#L1"><i>Neuro 01</i>The neuron</a>':'')+(c.ctl?' <a class="chip ctl" href="controls/"><i>Controls</i>Full course tab</a>':'');
+  const lv=c.lv.map(l=>'<a class="chip" href="ee/#'+l[0]+'"><i>EE '+l[1]+'</i>'+esc(l[2])+'</a>').join(' ')+(c.neuro?' <a class="chip neuro" href="neuroscience/#L1"><i>Neuro 01</i>The neuron</a>':'');
   const a=document.createElement('article');a.className='card';a.id='c-'+c.id;
   a.innerHTML='<header><span class="side '+SIDE[c.g][0]+'">'+SIDE[c.g][1]+'</span><h3>'+esc(c.n)+'</h3></header>'+
    '<p class="one">'+esc(c.one)+'</p>'+
